@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能健身助手 - 饮食与训练计划</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 导航栏 -->
+        <nav class="navbar">
+            <div class="nav-brand">
+                <span class="logo">💪</span>
+                <h1>智能健身助手</h1>
+            </div>
+            <div class="nav-links">
+                <a href="#profile" class="nav-link active" data-section="profile">个人资料</a>
+                <a href="#nutrition" class="nav-link" data-section="nutrition">饮食计划</a>
+                <a href="#workout" class="nav-link" data-section="workout">训练计划</a>
+                <a href="#progress" class="nav-link" data-section="progress">进度跟踪</a>
+            </div>
+        </nav>
+
+        <!-- 个人资料设置 -->
+        <section id="profile" class="section active">
+            <div class="section-header">
+                <h2>🎯 个人资料设置</h2>
+                <p>请填写您的基本信息，我们将为您定制专属计划</p>
+            </div>
+            
+            <div class="profile-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>姓名</label>
+                        <input type="text" id="userName" placeholder="请输入您的姓名">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>性别</label>
+                        <select id="gender">
+                            <option value="male">男</option>
+                            <option value="female">女</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>年龄</label>
+                        <input type="number" id="age" placeholder="岁" min="10" max="100">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>身高 (cm)</label>
+                        <input type="number" id="height" placeholder="厘米" min="100" max="250">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>体重 (kg)</label>
+                        <input type="number" id="weight" placeholder="公斤" min="30" max="200">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>目标体重 (kg)</label>
+                        <input type="number" id="targetWeight" placeholder="公斤" min="30" max="200">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>健身目标</label>
+                    <select id="fitnessGoal">
+                        <option value="lose">减脂塑形</option>
+                        <option value="gain">增肌增重</option>
+                        <option value="maintain">保持健康</option>
+                        <option value="strength">力量提升</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>活动水平</label>
+                    <select id="activityLevel">
+                        <option value="sedentary">久坐（很少运动）</option>
+                        <option value="light">轻度活动（每周1-3次）</option>
+                        <option value="moderate">中度活动（每周3-5次）</option>
+                        <option value="active">高度活动（每周6-7次）</option>
+                        <option value="very-active">专业运动员</option>
+                    </select>
+                </div>
+                
+                <button class="btn btn-primary" onclick="saveProfile()">保存并生成计划</button>
+            </div>
+            
+            <div id="bmiResult" class="info-card" style="display: none;">
+                <h3>📊 您的身体数据分析</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-label">BMI指数</span>
+                        <span class="stat-value" id="bmiValue">0</span>
+                        <span class="stat-status" id="bmiStatus"></span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">每日所需热量</span>
+                        <span class="stat-value" id="calorieValue">0</span>
+                        <span class="stat-unit">千卡</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">建议蛋白质</span>
+                        <span class="stat-value" id="proteinValue">0</span>
+                        <span class="stat-unit">克</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">建议碳水</span>
+                        <span class="stat-value" id="carbValue">0</span>
+                        <span class="stat-unit">克</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 饮食计划 -->
+        <section id="nutrition" class="section">
+            <div class="section-header">
+                <h2>🍎 每日饮食计划</h2>
+                <p>根据您的目标定制的营养方案</p>
+            </div>
+            
+            <div class="day-selector">
+                <button class="day-btn active" data-day="1">周一</button>
+                <button class="day-btn" data-day="2">周二</button>
+                <button class="day-btn" data-day="3">周三</button>
+                <button class="day-btn" data-day="4">周四</button>
+                <button class="day-btn" data-day="5">周五</button>
+                <button class="day-btn" data-day="6">周六</button>
+                <button class="day-btn" data-day="7">周日</button>
+            </div>
+            
+            <div id="nutritionPlan" class="nutrition-plan">
+                <!-- 早餐 -->
+                <div class="meal-card">
+                    <div class="meal-header">
+                        <h3>🌅 早餐 (7:00-8:00)</h3>
+                        <span class="meal-calories">约 <span id="breakfast-cal">500</span> 千卡</span>
+                    </div>
+                    <div class="meal-content" id="breakfastContent">
+                        <!-- 动态生成 -->
+                    </div>
+                </div>
+                
+                <!-- 上午加餐 -->
+                <div class="meal-card">
+                    <div class="meal-header">
+                        <h3>☕ 上午加餐 (10:00-10:30)</h3>
+                        <span class="meal-calories">约 <span id="snack1-cal">150</span> 千卡</span>
+                    </div>
+                    <div class="meal-content" id="snack1Content">
+                        <!-- 动态生成 -->
+                    </div>
+                </div>
+                
+                <!-- 午餐 -->
+                <div class="meal-card">
+                    <div class="meal-header">
+                        <h3>🌞 午餐 (12:00-13:00)</h3>
+                        <span class="meal-calories">约 <span id="lunch-cal">700</span> 千卡</span>
+                    </div>
+                    <div class="meal-content" id="lunchContent">
+                        <!-- 动态生成 -->
+                    </div>
+                </div>
+                
+                <!-- 下午加餐 -->
+                <div class="meal-card">
+                    <div class="meal-header">
+                        <h3>🍵 下午加餐 (15:00-16:00)</h3>
+                        <span class="meal-calories">约 <span id="snack2-cal">200</span> 千卡</span>
+                    </div>
+                    <div class="meal-content" id="snack2Content">
+                        <!-- 动态生成 -->
+                    </div>
+                </div>
+                
+                <!-- 晚餐 -->
+                <div class="meal-card">
+                    <div class="meal-header">
+                        <h3>🌙 晚餐 (18:00-19:00)</h3>
+                        <span class="meal-calories">约 <span id="dinner-cal">600</span> 千卡</span>
+                    </div>
+                    <div class="meal-content" id="dinnerContent">
+                        <!-- 动态生成 -->
+                    </div>
+                </div>
+                
+                <!-- 睡前加餐 -->
+                <div class="meal-card">
+                    <div class="meal-header">
+                        <h3>🌛 睡前加餐 (21:00)</h3>
+                        <span class="meal-calories">约 <span id="snack3-cal">150</span> 千卡</span>
+                    </div>
+                    <div class="meal-content" id="snack3Content">
+                        <!-- 动态生成 -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="nutrition-summary">
+                <h3>📈 今日营养总结</h3>
+                <div class="macro-bars">
+                    <div class="macro-bar">
+                        <div class="macro-info">
+                            <span>蛋白质</span>
+                            <span id="totalProtein">0g</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill protein" id="proteinBar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="macro-bar">
+                        <div class="macro-info">
+                            <span>碳水化合物</span>
+                            <span id="totalCarbs">0g</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill carbs" id="carbsBar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="macro-bar">
+                        <div class="macro-info">
+                            <span>脂肪</span>
+                            <span id="totalFat">0g</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill fat" id="fatBar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="macro-bar">
+                        <div class="macro-info">
+                            <span>总热量</span>
+                            <span id="totalCalories">0 千卡</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill calories" id="caloriesBar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 训练计划 -->
+        <section id="workout" class="section">
+            <div class="section-header">
+                <h2>🏋️ 每周训练计划</h2>
+                <p>科学的训练安排，助您达成目标</p>
+            </div>
+            
+            <div class="day-selector">
+                <button class="workout-day-btn active" data-workout-day="1">周一</button>
+                <button class="workout-day-btn" data-workout-day="2">周二</button>
+                <button class="workout-day-btn" data-workout-day="3">周三</button>
+                <button class="workout-day-btn" data-workout-day="4">周四</button>
+                <button class="workout-day-btn" data-workout-day="5">周五</button>
+                <button class="workout-day-btn" data-workout-day="6">周六</button>
+                <button class="workout-day-btn" data-workout-day="7">周日</button>
+            </div>
+            
+            <div id="workoutPlan" class="workout-plan">
+                <!-- 动态生成训练内容 -->
+            </div>
+        </section>
+
+        <!-- 进度跟踪 -->
+        <section id="progress" class="section">
+            <div class="section-header">
+                <h2>📊 进度跟踪</h2>
+                <p>记录您的健身之旅</p>
+            </div>
+            
+            <div class="progress-grid">
+                <div class="progress-card">
+                    <h3>体重记录</h3>
+                    <div class="weight-input">
+                        <input type="number" id="todayWeight" placeholder="今日体重(kg)" step="0.1">
+                        <button class="btn btn-secondary" onclick="recordWeight()">记录</button>
+                    </div>
+                    <div id="weightHistory" class="history-list">
+                        <!-- 体重历史记录 -->
+                    </div>
+                </div>
+                
+                <div class="progress-card">
+                    <h3>训练打卡</h3>
+                    <div id="workoutChecklist" class="checklist">
+                        <!-- 训练打卡列表 -->
+                    </div>
+                </div>
+                
+                <div class="progress-card">
+                    <h3>本周总结</h3>
+                    <div class="weekly-summary">
+                        <div class="summary-item">
+                            <span class="summary-icon">🏃</span>
+                            <div>
+                                <div class="summary-label">训练天数</div>
+                                <div class="summary-value" id="workoutDays">0 天</div>
+                            </div>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-icon">🔥</span>
+                            <div>
+                                <div class="summary-label">总消耗</div>
+                                <div class="summary-value" id="totalBurn">0 千卡</div>
+                            </div>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-icon">⚖️</span>
+                            <div>
+                                <div class="summary-label">体重变化</div>
+                                <div class="summary-value" id="weightChange">0 kg</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="progress-card full-width">
+                    <h3>体重趋势图</h3>
+                    <div id="weightChart" class="chart">
+                        <!-- 简单的体重趋势可视化 -->
+                        <canvas id="chartCanvas"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
